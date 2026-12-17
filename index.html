@@ -2228,8 +2228,9 @@ function renderWeek(){
     `Tuần này <b>${w?wkS(wkNum(w[1])):'–'}</b>, tuần trước <b>${wp?wkS(wkNum(wp[1])):'–'}</b>${w&&wp?wkDelta(wkNum(w[1]),wkNum(wp[1])):''}<br>${esc(hd[2]||'Tháng trước')} cả tháng: <b>${wkS(colSum(2))}</b>${hd[1]?` · ${esc(hd[1])}: <b>${wkS(colSum(1))}</b>`:''}<br>Thời gian tháng đã qua: <b>${wkP(T.mPace)}</b>`));
   if(q)k.push(wkKpi('Doanh thu quý 4',wkS(qv),wkMeter(qp,T.qPace),`<b>${wkP(qp)}</b> commit ${wkS(qc)} · thiếu <b>${wkS(wkNum(q[4]))}</b>`,
     hd.slice(1,4).map((h,i)=>`${esc(h)}: <b>${wkS(colSum(i+1))}</b>`).join(' · ')+`<br>Thời gian quý đã qua: <b>${wkP(T.qPace)}</b>`));
-  if(fc)k.push(wkKpi('Forecast tháng',wkS(fv),wkMeter(mc?mfv/mc*100:NaN,null),`DT + Forecast = <b>${wkP(mc?mfv/mc*100:NaN)}</b> commit<br>${esc(fc[5]||'')} · Opp <b>${op?wkS(wkNum(op[1])):'–'}</b>`,
-    `Nếu toàn bộ Forecast về trong tháng: <b>${wkS(mfv)}</b>, còn thiếu <b>${wkS(mc-mfv)}</b><br>Opp: ${op?esc(op[5]||''):''}`));
+  const ov=op?wkNum(op[1])||0:0,fo=(isNaN(fv)?0:fv)+ov,mfo=mfv+ov;
+  if(fc)k.push(wkKpi('Forecast + Opp tháng',wkS(fo),wkMeter(mc?mfv/mc*100:NaN,null),`Forecast <b>${wkS(fv)}</b> · Opp <b>${wkS(ov)}</b><br>DT + Forecast = <b>${wkP(mc?mfv/mc*100:NaN)}</b> commit`,
+    `Nếu toàn bộ Forecast về trong tháng: <b>${wkS(mfv)}</b> (${wkP(mc?mfv/mc*100:NaN)}), còn thiếu <b>${wkS(mc-mfv)}</b><br>Nếu về cả Opp: <b>${wkS(mfo)}</b> (${wkP(mc?mfo/mc*100:NaN)} commit)`));
   if(mw){const mt=mm[0],ml=mm[1];k.push(wkKpi('Meeting tuần này',`${esc(mw[1])} <small>meeting</small>`,'',`<b>${esc(mw[2]||'–')}</b> call · ${esc(mw[5]||'')}<br>Tháng này <b>${esc(mt?mt[1]:'–')}</b> meeting`,
     `Tuần trước: <b>${esc(mw1?mw1[1]:'–')}</b> meeting, <b>${esc(mw1?mw1[2]:'–')}</b> call<br>${ml?`${esc(ml[0])}: <b>${esc(ml[1])}</b> meeting, <b>${esc(ml[2])}</b> call`:''}`));}
   $('#wkStats').className='wk-kpis';
